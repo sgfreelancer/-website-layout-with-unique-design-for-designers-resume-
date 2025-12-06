@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Designer Resume — [Your Name]</title>
+  <meta name="description" content="Creative designer resume / portfolio — modern single-file HTML layout." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0f1724;
+      --muted:#98a0b3;
+      --accent:#7c5cff; /* purple accent */
+      --accent-2:#00d4ff; /* cyan accent */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:16px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; background: linear-gradient(180deg,var(--bg), #071023); color:#e6eef8; -webkit-font-smoothing:antialiased}
+    a{color:inherit}
+
+    .wrap{max-width:var(--max-width);margin:36px auto;padding:36px;display:grid;grid-template-columns:360px 1fr;gap:32px}
+
+    /* Sidebar */
+    .card{background:linear-gradient(180deg,var(--glass),var(--glass-2));backdrop-filter:blur(8px);border-radius:var(--radius);padding:26px}
+    .profile-portrait{width:110px;height:110px;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.04)}
+    .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{font-family:'Playfair Display',serif;margin:12px 0 4px;font-size:22px}
+    h2{margin:0;font-weight:600;color:var(--muted);font-size:13px}
+    .contact{margin-top:18px;display:grid;gap:8px}
+    .chip{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;font-size:13px;background:rgba(255,255,255,0.02)}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .skill{padding:6px 10px;border-radius:999px;font-size:12px;background:linear-gradient(90deg,rgba(124,92,255,0.14),rgba(0,212,255,0.06));border:1px solid rgba(255,255,255,0.03)}
+
+    /* Main */
+    .main{display:flex;flex-direction:column;gap:18px}
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .hero-left{min-width:0}
+    .headline{font-size:28px;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 12px}
+    .cta{display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:12px;font-weight:600;border:0;cursor:pointer;background:linear-gradient(90deg,var(--accent),#b47bfd);box-shadow:0 8px 30px rgba(124,92,255,0.12);color:#061225}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent)}
+
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{padding:18px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:0 0 6px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    .section-title{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:8px}
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .job{padding:14px;border-radius:12px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+    .job .meta{color:var(--muted);font-size:13px}
+
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+
+    /* Decorative accent */
+    .accent-stripe{position:relative;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 6px 20px rgba(124,92,255,0.12)}
+
+    /* micro interactions */
+    .project:hover{transform:translateY(-6px);transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+    .btn:active{transform:translateY(1px)}
+
+    /* responsive */
+    @media (max-width:980px){.wrap{grid-template-columns:1fr;padding:20px;margin:16px} .cards{grid-template-columns:1fr} .hero{flex-direction:column;align-items:flex-start} }
+
+    /* Printable resume tweaks */
+    @media print{
+      body{background:white;color:black}
+      .wrap{max-width:800px;padding:0;margin:0}
+      .card, .project{background:transparent;border:none;box-shadow:none}
+      .accent-stripe, .btn{display:none}
+    }
+
+    /* Small helper for avatar placeholder */
+    .avatar-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#122033,#0b1220);color:rgba(255,255,255,0.7);font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <!-- Sidebar -->
+    <aside class="card" aria-label="profile sidebar">
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="profile-portrait portrait" aria-hidden="true">
+          <!-- replace src with your photo -->
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Portrait">
+        </div>
+        <div>
+          <h1>[Your Name]</h1>
+          <h2>Product & Visual Designer</h2>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">Based in Singapore • Open to remote</div>
+        </div>
+      </div>
+
+      <div class="contact" aria-label="contact info">
+        <div class="chip"><strong>Email</strong><span style="margin-left:auto;font-size:13px;color:var(--muted)">you@domain.com</span></div>
+        <div class="chip"><strong>Portfolio</strong><span style="margin-left:auto;font-size:13px;color:var(--muted)">your-portfolio.com</span></div>
+        <div class="chip"><strong>Phone</strong><span style="margin-left:auto;font-size:13px;color:var(--muted)">+65 1234 5678</span></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div class="section-title"><span style="width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:inline-block"></span><div style="font-size:13px">Skills</div></div>
+        <div class="skills" aria-hidden="true">
+          <span class="skill">UI/UX</span>
+          <span class="skill">Branding</span>
+          <span class="skill">Figma</span>
+          <span class="skill">Prototyping</span>
+          <span class="skill">Illustration</span>
+          <span class="skill">HTML/CSS</span>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="section-title"><div style="font-size:13px">Education</div></div>
+        <div style="font-size:14px;font-weight:600">B.Des — Visual Communication</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:6px">National University • 2017 — 2020</div>
+      </div>
+
+      <footer style="margin-top:18px">Available for freelance & full-time roles • PDF resume ready</footer>
+    </aside>
+
+    <!-- Main column -->
+    <div class="main">
+      <section class="card hero" aria-label="hero">
+        <div class="hero-left">
+          <div class="headline">Designing focused, human-first digital products — I help brands tell stories.</div>
+          <div class="sub">I combine research-led UX with refined visual systems to create delightful, usable interfaces. Selected work across fintech, e-commerce & startups.</div>
+          <div class="cta" role="toolbar" aria-label="actions">
+            <button class="btn" onclick="printResume()">Download PDF</button>
+            <a class="btn-outline" href="#projects" style="display:inline-flex;align-items:center;padding:10px 14px;border-radius:12px;text-decoration:none">View Projects</a>
+          </div>
+        </div>
+        <div style="width:220px;min-width:160px">
+          <div class="accent-stripe" aria-hidden="true"></div>
+          <div style="margin-top:14px;padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(124,92,255,0.08),rgba(0,212,255,0.03));border:1px solid rgba(255,255,255,0.03)">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="flex:1">
+                <div style="font-weight:700">Available for:</div>
+                <div style="color:var(--muted);font-size:13px">Product design, brand systems, illustration</div>
+              </div>
+              <div style="font-weight:700;font-size:20px">⭐ 4.9</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="card" aria-label="projects">
+        <div class="section-title"><div style="font-size:16px">Selected Projects</div></div>
+        <div class="cards">
+          <article class="project" aria-labelledby="p1">
+            <h3 id="p1">Fintech App — SpendWise</h3>
+            <p>Led end-to-end product design. Designed onboarding flows, micro-interactions and a modular design system used across web & mobile.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:13px">Role: Lead Designer • 2024</div>
+          </article>
+
+          <article class="project" aria-labelledby="p2">
+            <h3 id="p2">E-commerce Brand — Lumen Goods</h3>
+            <p>Brand identity, packaging mockups and high-conversion product pages. Increased conversion by 18% within A/B test period.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:13px">Role: Visual Designer • 2023</div>
+          </article>
+
+          <article class="project" aria-labelledby="p3">
+            <h3 id="p3">SaaS Dashboard — Pulse</h3>
+            <p>Data visualization, dashboard architecture and component library that reduced engineering handoff time by 40%.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:13px">Role: Product Designer • 2022</div>
+          </article>
+
+          <article class="project" aria-labelledby="p4">
+            <h3 id="p4">Illustration Series — City Lines</h3>
+            <p>Custom illustration system used for marketing campaigns and product empty states — consistent across brand touchpoints.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:13px">Role: Illustrator • 2021</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-label="experience and timeline">
+        <div class="section-title"><div style="font-size:16px">Experience</div></div>
+        <div class="timeline">
+          <div class="job">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">Lead Product Designer — SparkPay</div><div class="meta">2024 — Present</div></div>
+            <div class="meta" style="margin-top:6px">Led a cross-functional team of designers and worked closely with PMs to ship a subscription product used by 100k+ users.</div>
+          </div>
+
+          <div class="job">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">Visual Designer — Lumen Goods</div><div class="meta">2022 — 2024</div></div>
+            <div class="meta" style="margin-top:6px">Worked on brand identity and marketing design. Introduced a component-based approach to creative assets.</div>
+          </div>
+
+          <div class="job">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">Product Designer — Indie SaaS</div><div class="meta">2020 — 2022</div></div>
+            <div class="meta" style="margin-top:6px">Built dashboards, conducted UX research and translated insights into high-fidelity prototypes.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="contact">
+        <div class="section-title"><div style="font-size:16px">Contact</div></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <a class="chip" href="mailto:you@domain.com">✉️ Email</a>
+          <a class="chip" href="https://your-portfolio.com" target="_blank" rel="noopener">🌐 Portfolio</a>
+          <a class="chip" href="#" onclick="downloadVitae()">📄 Print-ready PDF</a>
+        </div>
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">Prefer coffee chats? I'm available for short 20-minute calls — DM to schedule.</div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    function printResume(){
+      window.print();
+    }
+
+    function downloadVitae(){
+      // simple UX cue — print dialog is the fastest single-file way to create a PDF from this page
+      printResume();
+    }
+
+    // Accessibility: keyboard shortcut to toggle print (P) — useful for quick exports
+    document.addEventListener('keydown', (e) => {
+      if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p'){
+        e.preventDefault(); printResume();
+      }
+    });
+  </script>
+</body>
+</html>
